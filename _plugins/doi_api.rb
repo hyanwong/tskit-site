@@ -7,10 +7,28 @@ module Jekyll_Get_DOI
     safe true
     priority :highest
 
+    MAX_ATTEMPTS = 5
+
+    def fetch_doi(doi)
+      attempt = 0
+      begin
+        attempt += 1
+        JSON.load(URI("https://api.crossref.org/works/#{doi}").open())
+      rescue OpenURI::HTTPError, SocketError, Timeout::Error => e
+        if attempt < MAX_ATTEMPTS
+          sleep(2**attempt)
+          retry
+        end
+        Jekyll.logger.warn "DOI:", "Could not fetch #{doi}: #{e.message}"
+        nil
+      end
+    end
+
     def generate(site)
       site.collections['resources'].docs.each do |p|
         if p.data['doi'] then
-            doc = JSON.load(URI("http://api.crossref.org/works/#{p.data['doi']}").open())
+            doc = fetch_doi(p.data['doi'])
+            next if doc.nil?
             source = doc["message"]
             p.data["title"] = source["title"]
             p.data["journal"] = source["container-title"]
