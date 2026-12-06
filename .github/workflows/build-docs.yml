@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [msprime, tsinfer, tskit, tstrait, tsbrowse, tszip, kastore, tscompare, tsdate, sc2ts, pyslim]
+        package: [msprime, tsinfer, tskit, tstrait, tsbrowse, tszip, kastore, tscompare, tsdate, sc2ts, pyslim, tsls]
         version: [latest, stable]
         include:
           - package: msprime
@@ -69,6 +69,9 @@ jobs:
             version: stable
             cache-version: v10
             install-slim: true
+
+          - package: tsls
+            cache-version: v1
 
     steps:
       - name: Checkout ${{ matrix.package }}
