@@ -67,6 +67,7 @@ jobs:
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/tszip/docs/latest\" />" > site/tszip/docs/index.html
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/sc2ts/docs/stable\" />" > site/sc2ts/docs/index.html
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/kastore/docs/stable\" />" > site/kastore/docs/index.html
+          echo "<meta http-equiv=\"Refresh\" content=\"0; url=/tsls/docs/stable\" />" > site/tsls/docs/index.html
 
       - name: Inject analytics code
         run: |
