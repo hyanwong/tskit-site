@@ -63,7 +63,7 @@ jobs:
             version: latest
             cache-version: v9
             install-slim: true
-            install-slim-branch: multitrait
+            # install-slim-branch: master
 
           - package: pyslim
             version: stable
