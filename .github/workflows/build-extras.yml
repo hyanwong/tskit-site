@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
         - name: Cancel Previous Runs
-          uses: styfle/cancel-workflow-action@0.12.1
+          uses: styfle/cancel-workflow-action@85880fa0301c86cca9da44039ee3bb12d3bedbfa  # 0.12.1
           with:
             access_token: ${{ github.token }}
 
@@ -18,14 +18,15 @@ jobs:
     needs: cancel-superseded
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         name: Checkout tutorials
         with:
+          persist-credentials: false
           ref: gh-pages
           repository: tskit-dev/tutorials
 
       - name: Upload tutorials
-        uses: actions/upload-artifact@v4.6.1
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1  # v4.6.1
         with:
           name: tutorials
           path: .
@@ -35,14 +36,15 @@ jobs:
     needs: cancel-superseded
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         name: Checkout tutorials
         with:
+          persist-credentials: false
           ref: gh-pages
           repository: tskit-dev/tskit-rust
 
       - name: Upload tutorials
-        uses: actions/upload-artifact@v4.6.1
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1  # v4.6.1
         with:
           name: rust-tutorials
           path: .
@@ -52,16 +54,17 @@ jobs:
     needs: cancel-superseded
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         name: Checkout tskit-explore
         with:
+          persist-credentials: false
           ref: main
           repository: tskit-dev/tskit-explore
 
       - name: Get commit SHA1 for cache
         run: git rev-parse HEAD > SHA1
 
-      - uses: actions/cache@v4.2.2
+      - uses: actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf  # v4.2.2
         id: tskit-explore-cache
         name: tskit-explore cache
         with:
@@ -70,7 +73,7 @@ jobs:
 
       - name: Setup Miniconda (for Pyodide build)
         if: steps.tskit-explore-cache.outputs.cache-hit != 'true'
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167  # v3.3.0
         with:
           auto-update-conda: true
           auto-activate-base: false
@@ -78,10 +81,10 @@ jobs:
           miniforge-version: latest
       - name: Setup Rust toolchain
         if: steps.tskit-explore-cache.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1  # stable
       - name: Setup Python
         if: steps.tskit-explore-cache.outputs.cache-hit != 'true'
-        uses: actions/setup-python@v5.4.0
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38  # v5.4.0
         with:
           python-version: '3.11'
       - name: Install the dependencies
@@ -101,7 +104,7 @@ jobs:
         run: |
           ./build.sh
       - name: Upload artifact
-        uses: actions/upload-artifact@v4.6.1
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1  # v4.6.1
         with:
           name: tskit-explore
           path: ./dist
