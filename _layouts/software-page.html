@@ -118,7 +118,7 @@ layout: page
                     <!-- START: contributors-list -->
                     <ul class="list list--unstyled">
                         {% for contributor in page.github.contributors %}
-                        {% if contributor.login contains "[bot]" or contributor.login == "pyup-bot" %}
+                        {% if contributor.login contains "[bot]" or contributor.login == "pyup-bot" or contributor.type == "Bot" %}
                         {% else %}
                         <li class="list__item">
                             <a href="{{ contributor.html_url }}" class="link link--type-3">

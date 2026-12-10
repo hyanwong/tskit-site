@@ -69,7 +69,10 @@ module Jekyll_Get_Github
         end
       end
       site.data['contributors'] = site.data['contributors'].values.sort_by {|x| -x['contributions']}
-      site.data['contributors'] = site.data['contributors'].filter {|x| !x['login'].include?("[bot]") and x['login'] != "pyup-bot"}
+      # Skip bot accounts: GitHub marks app accounts (including ones without a
+      # "[bot]" suffix, such as Copilot) with type "Bot". pyup-bot is a normal
+      # user account, so it is excluded by name.
+      site.data['contributors'] = site.data['contributors'].filter {|x| !x['login'].include?("[bot]") and x['login'] != "pyup-bot" and x['type'] != "Bot"}
       site.data['contributors'].each do |c|
         fetched = false
         sleep_time = 1
