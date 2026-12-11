@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
         - name: Cancel Previous Runs
-          uses: styfle/cancel-workflow-action@85880fa0301c86cca9da44039ee3bb12d3bedbfa  # 0.12.1
+          uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66  # 0.13.1
           with:
             access_token: ${{ github.token }}
 
@@ -75,7 +75,7 @@ jobs:
 
     steps:
       - name: Checkout ${{ matrix.package }}
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
         with:
           persist-credentials: false
           repository: tskit-dev/${{ matrix.package }}
@@ -104,7 +104,7 @@ jobs:
         run: git rev-parse HEAD > SHA1
 
       - name: Docs cache
-        uses: actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf  # v4.2.2
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         id: docs-cache
         with:
           path: dist
@@ -112,7 +112,7 @@ jobs:
 
       - name: Build docs
         if: steps.docs-cache.outputs.cache-hit != 'true'
-        uses: tskit-dev/.github/.github/actions/build-docs@v22
+        uses: tskit-dev/.github/.github/actions/build-docs@v23
         with:
           pyproject-directory: ${{ matrix.pyproject-directory || '.' }}
           additional-apt-packages: ${{ matrix.additional-apt-packages || '' }}
@@ -127,7 +127,7 @@ jobs:
           cp -r docs/_build/html dist/${{ matrix.package }}/docs/${{ matrix.version }}
 
       - name: Upload docs artifact
-        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1  # v4.6.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
           name: ${{ matrix.package }}-${{ matrix.version }}-docs
           path: dist
