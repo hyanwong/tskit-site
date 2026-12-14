@@ -33,6 +33,14 @@ window.switch_filter = (category) => {
     $('[data-r-type="video"]').hide()
     $('[data-r-type="'+category+'"]').show()
   }
+  /* keep the address bar in sync, so the current view can be copied and shared */
+  const url = new URL(window.location.href)
+  if (category === 'all') {
+    url.searchParams.delete('filter')
+  } else {
+    url.searchParams.set('filter', category)
+  }
+  window.history.replaceState(null, '', url)
 }
 
 /* allow a url like learn/?filter=paper#tutorials-publications-videos to show papers only */
