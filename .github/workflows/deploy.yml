@@ -73,6 +73,8 @@ jobs:
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/sc2ts/docs/stable\" />" > site/sc2ts/docs/index.html
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/kastore/docs/stable\" />" > site/kastore/docs/index.html
           echo "<meta http-equiv=\"Refresh\" content=\"0; url=/tsls/docs/stable\" />" > site/tsls/docs/index.html
+          # Frozen docs for old releases, built once by _legacy_docs/*/build-*.sh
+          cp -r _legacy_docs/msprime/0.7.5 site/msprime/docs/0.7.5
 
       - name: Inject analytics code
         run: |
