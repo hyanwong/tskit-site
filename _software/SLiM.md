@@ -30,8 +30,8 @@ code_snippet: |2
       sim.treeSeqOutput("out.trees");
   }
 ---
-SLiM is a forwards-time population genetics simulator capable of simulating arbitrarily
-complex evolutionary scenarios. The underlying individual-based simulation
+SLiM is a forward-time population genetics simulator capable of simulating arbitrarily
+complex evolutionary scenarios, which can output a tree sequence file at the end of simulation. The underlying individual-based simulation
 engine is highly optimized to enable modeling of entire chromosomes in
 large populations. There is also a graphical user interface
 for easy simulation set-up, interactive runtime control, and dynamical

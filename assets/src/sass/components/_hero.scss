@@ -50,6 +50,16 @@
   }
 }
 
+// Logo with the software name beside it, at h3 size so it doesn't overpower
+// the logo; the name drops below the logo on narrow screens
+.hero__title-row .hero__heading {
+  flex: 1 1 10rem;
+  font-size: 2rem;
+  @include media-breakpoint-up($nav-collapse-breakpoint) {
+    font-size: 2.5rem;
+  }
+}
+
 .hero__heading + .hero__metadata {
   display: inline-block;
   margin-top: 1.5em;
